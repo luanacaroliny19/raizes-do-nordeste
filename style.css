@@ -1,0 +1,748 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fff8ed;
+    color: #333;
+}
+
+header {
+    background-color: #a94424;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+h2 {
+    color: #a94424;
+}
+
+.produtos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.produto {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.produto h3 {
+    color: #493125;
+}
+
+.preco {
+    color: #a94424;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+button {
+    background-color: #e9a23b;
+    color: #222;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #d78a22;
+}
+
+.carrinho {
+    margin-top: 35px;
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+#lista-carrinho {
+    list-style: none;
+    padding: 0;
+}
+
+#lista-carrinho li {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.remover {
+    background-color: #b94724;
+    color: white;
+    font-size: 13px;
+    padding: 7px 10px;
+}
+
+#mensagem {
+    font-weight: bold;
+    color: #a94424;
+}
+
+@media (min-width: 600px) {
+    .produtos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .produtos {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+
+/* Seleção de unidade */
+
+select {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    margin: 12px 0 25px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 16px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+
+/* ETAPA 7 - CADASTRO E LOGIN */
+
+.area-cliente {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.area-cliente h2 {
+    text-align: center;
+}
+
+.abas {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.abas button {
+    flex: 1;
+}
+
+.area-cliente form {
+    max-width: 450px;
+    margin: auto;
+}
+
+.area-cliente input:not([type="checkbox"]) {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.area-cliente form > button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.aviso-privacidade {
+    background-color: #fff3df;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.linha-aceite {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.linha-aceite input {
+    margin-top: 2px;
+}
+
+#mensagem-acesso {
+    text-align: center;
+    color: #a94424;
+    font-weight: bold;
+}
+
+#painel-logado {
+    text-align: center;
+}
+
+/* Respeitar o atributo hidden do HTML */
+[hidden] {
+    display: none !important;
+}
+
+
+/* ETAPA 8 - SISTEMA DE PEDIDOS */
+
+.area-pedido,
+.comprovante {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 30px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.area-pedido h2,
+.comprovante h2 {
+    color: #a94424;
+}
+
+#resumo-pedido {
+    background-color: #fff8ed;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+#resumo-pedido p {
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.opcao-retirada {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.opcao-retirada input {
+    width: auto;
+    margin: 0;
+}
+
+#observacoes {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    resize: vertical;
+}
+
+#form-pedido button {
+    margin: 8px 8px 8px 0;
+}
+
+#cancelar-pedido {
+    background-color: #ddd;
+}
+
+.comprovante {
+    text-align: center;
+}
+
+#numero-pedido {
+    font-size: 26px;
+    font-weight: bold;
+    color: #a94424;
+}
+
+#status-pedido {
+    background-color: #fff3df;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+@media (min-width: 700px) {
+    .area-pedido,
+    .comprovante {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ETAPA 9 - PAGAMENTO SIMULADO */
+
+.area-pagamento {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 30px auto;
+    max-width: 700px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.area-pagamento h2 {
+    color: #a94424;
+}
+
+#pagamento-numero {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+#pagamento-total {
+    background-color: #fff8ed;
+    padding: 15px;
+    border-radius: 8px;
+    color: #a94424;
+}
+
+.opcao-pagamento {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.opcao-pagamento input {
+    width: auto;
+    margin: 0;
+}
+
+#botao-pagar {
+    margin-top: 15px;
+}
+
+#mensagem-pagamento {
+    font-weight: bold;
+    padding: 10px 0;
+}
+
+#detalhes-integracao {
+    margin-top: 25px;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+#detalhes-integracao pre {
+    background-color: #f3f3f3;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+/* ETAPA 10 - ACOMPANHAMENTO DE PEDIDOS */
+
+.acompanhamento {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 30px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.acompanhamento h2 {
+    color: #a94424;
+}
+
+#lista-pedidos {
+    margin-top: 20px;
+}
+
+.cartao-pedido {
+    background-color: #fff8ed;
+    border: 1px solid #ead9c5;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.cartao-pedido h3 {
+    color: #a94424;
+}
+
+.status-atual {
+    font-weight: bold;
+    background-color: #fff0d4;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.linha-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+}
+
+.indicador-status {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #bbb;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.indicador-status.concluido {
+    background-color: #31865a;
+    border-color: #31865a;
+}
+
+.botoes-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.botoes-status button {
+    flex: 1;
+    min-width: 160px;
+}
+
+.aviso-simulacao {
+    font-size: 13px;
+    color: #666;
+    margin-top: 15px;
+}
+
+
+/* ETAPA 11 - PROGRAMA DE FIDELIDADE */
+
+.area-fidelidade {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 30px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.area-fidelidade h2 {
+    color: #a94424;
+}
+
+.cartao-pontos {
+    background-color: #fff3df;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+#saldo-pontos {
+    font-size: 42px;
+    font-weight: bold;
+    color: #a94424;
+    margin: 15px 0;
+}
+
+.cartao-recompensa {
+    background-color: #fff8ed;
+    border: 1px solid #ead9c5;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.cartao-recompensa h3 {
+    color: #a94424;
+}
+
+#mensagem-fidelidade {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#desconto-disponivel {
+    font-weight: bold;
+    color: #31865a;
+}
+
+#resgatar-recompensa:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (min-width: 700px) {
+    .area-fidelidade {
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ETAPA 12 - PROMOÇÕES */
+
+.area-promocoes {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 30px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.area-promocoes h2 {
+    color: #a94424;
+}
+
+.banner-promocao {
+    background-color: #fff0d4;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.banner-promocao h3 {
+    color: #a94424;
+}
+
+#lista-promocoes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.cartao-promocao {
+    background-color: #fff8ed;
+    border: 1px solid #ead9c5;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.preco-antigo {
+    color: #888;
+    text-decoration: line-through;
+    font-size: 14px;
+}
+
+.preco-promocional {
+    color: #a94424;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.selo-oferta {
+    display: inline-block;
+    background-color: #31865a;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+@media (min-width: 700px) {
+    #lista-promocoes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ETAPA 13 - LGPD E PRIVACIDADE */
+
+.area-privacidade {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 30px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.area-privacidade h2 {
+    color: #a94424;
+}
+
+.cartao-privacidade {
+    background-color: #fff8ed;
+    padding: 20px;
+    border-radius: 12px;
+    line-height: 1.6;
+}
+
+.cartao-privacidade h3 {
+    color: #a94424;
+    margin-top: 20px;
+}
+
+.opcao-marketing {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 15px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.opcao-marketing input {
+    width: auto;
+    margin-top: 5px;
+}
+
+#salvar-privacidade {
+    margin-bottom: 20px;
+}
+
+#excluir-dados {
+    background-color: #a94424;
+    color: white;
+}
+
+#mensagem-privacidade {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+@media (min-width: 700px) {
+    .area-privacidade {
+        max-width: 850px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ==================================
+   ETAPA 14 - MULTICANALIDADE
+================================== */
+
+.area-canais {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 10px #00000015;
+    text-align: center;
+}
+
+.area-canais h2 {
+    color: #a94424;
+}
+
+.opcoes-canais {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.botao-canal {
+    padding: 15px 8px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.botao-canal.ativo {
+    background-color: #a94424;
+    color: white;
+    border-color: #7e3019;
+}
+
+#descricao-canal {
+    background-color: #fff3df;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* MODO APP */
+
+body.modo-app main {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body.modo-app .produtos {
+    grid-template-columns: 1fr;
+}
+
+body.modo-app button {
+    min-height: 48px;
+}
+
+/* MODO TOTEM */
+
+body.modo-totem {
+    font-size: 18px;
+}
+
+body.modo-totem button {
+    min-height: 60px;
+    font-size: 18px;
+    padding: 15px;
+}
+
+body.modo-totem input,
+body.modo-totem select,
+body.modo-totem textarea {
+    font-size: 18px;
+    min-height: 48px;
+}
+
+body.modo-totem .produto {
+    padding: 25px;
+}
+
+body.modo-totem .opcoes-canais {
+    gap: 15px;
+}
+
+/* Ajustes para celulares */
+
+@media (max-width: 600px) {
+
+    .opcoes-canais {
+        gap: 6px;
+    }
+
+    .botao-canal {
+        font-size: 14px;
+        padding: 12px 5px;
+    }
+
+    body.modo-totem .opcoes-canais {
+        grid-template-columns: 1fr;
+    }
+
+}
+

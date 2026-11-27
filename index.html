@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Raízes do Nordeste</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Raízes do Nordeste</h1>
+        <p>O sabor da nossa terra!</p>
+    </header>
+
+    <main>
+
+<!-- ETAPA 14 - SELEÇÃO DE CANAIS -->
+
+<section class="area-canais">
+
+    <h2>Escolha seu canal de atendimento</h2>
+
+    <p>
+        Experimente nosso sistema em diferentes
+        modalidades de atendimento.
+    </p>
+
+    <div class="opcoes-canais">
+
+        <button
+            type="button"
+            id="canal-web"
+            class="botao-canal"
+            aria-pressed="true"
+        >
+            Web
+        </button>
+
+        <button
+            type="button"
+            id="canal-app"
+            class="botao-canal"
+            aria-pressed="false"
+        >
+            App
+        </button>
+
+        <button
+            type="button"
+            id="canal-totem"
+            class="botao-canal"
+            aria-pressed="false"
+        >
+            Totem
+        </button>
+
+    </div>
+
+    <p id="descricao-canal" role="status">
+        Modo Web: experiência para navegador.
+    </p>
+
+    <p class="aviso-simulacao">
+        Os canais App e Totem são representações
+        demonstrativas realizadas no navegador.
+    </p>
+
+</section>
+
+
+<section class="area-cliente">
+
+    <h2>Área do Cliente</h2>
+
+    <div id="painel-acesso">
+
+        <div class="abas">
+            <button type="button" id="aba-cadastro">
+                Cadastro
+            </button>
+
+            <button type="button" id="aba-login">
+                Login
+            </button>
+        </div>
+
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <form id="form-cadastro">
+
+            <h3>Criar minha conta</h3>
+
+            <label for="nome">Nome completo</label>
+            <input
+                type="text"
+                id="nome"
+                required
+                autocomplete="name"
+            >
+
+            <label for="email-cadastro">E-mail</label>
+            <input
+                type="email"
+                id="email-cadastro"
+                required
+                autocomplete="email"
+            >
+
+            <label for="senha-cadastro">Senha</label>
+            <input
+                type="password"
+                id="senha-cadastro"
+                minlength="8"
+                required
+                autocomplete="new-password"
+            >
+
+            <label for="confirmar-senha">
+                Confirmar senha
+            </label>
+            <input
+                type="password"
+                id="confirmar-senha"
+                minlength="8"
+                required
+                autocomplete="new-password"
+            >
+
+            <p class="aviso-privacidade">
+                Utilizamos nome e e-mail para
+                identificar o cliente e simular
+                o acompanhamento dos pedidos.
+                Esta demonstração não envia
+                esses dados a um servidor.
+            </p>
+
+            <label class="linha-aceite">
+                <input
+                    type="checkbox"
+                    id="aceite-privacidade"
+                    required
+                >
+                Li o aviso de privacidade.
+            </label>
+
+            <button type="submit">
+                Criar conta
+            </button>
+
+        </form>
+
+        <!-- FORMULÁRIO DE LOGIN -->
+        <form id="form-login" hidden>
+
+            <h3>Entrar na minha conta</h3>
+
+            <label for="email-login">E-mail</label>
+            <input
+                type="email"
+                id="email-login"
+                required
+                autocomplete="email"
+            >
+
+            <label for="senha-login">Senha</label>
+            <input
+                type="password"
+                id="senha-login"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit">
+                Entrar
+            </button>
+
+        </form>
+
+        <p id="mensagem-acesso" role="status"></p>
+
+    </div>
+
+    <!-- ÁREA EXIBIDA APÓS O LOGIN -->
+    <div id="painel-logado" hidden>
+
+        <h3>Bem-vindo(a)!</h3>
+
+        <p id="nome-logado"></p>
+
+        <button type="button" id="sair">
+            Sair da conta
+        </button>
+
+    </div>
+
+</section>
+
+
+        <section>
+            
+<section>
+
+    <h2>Escolha sua Unidade</h2>
+
+    <label for="unidade">
+        Selecione a lanchonete:
+    </label>
+
+    <select id="unidade">
+        <option value="caruaru">Caruaru - PE</option>
+        <option value="recife">Recife - PE</option>
+        <option value="fortaleza">Fortaleza - CE</option>
+    </select>
+
+    <h2>Nosso Cardápio</h2>
+
+
+            <div id="cardapio" class="produtos">
+                <!-- Produtos inseridos pelo JavaScript -->
+            </div>
+        </section>
+
+        <section class="carrinho">
+            <h2>Meu Carrinho</h2>
+
+            <ul id="lista-carrinho"></ul>
+
+            <h3>
+                Total: R$
+                <span id="total">0,00</span>
+            </h3>
+
+            <button id="finalizar">
+                Finalizar Pedido
+            </button>
+
+            <p id="mensagem"></p>
+        </section>
+
+<!-- ETAPA 8 - FINALIZAÇÃO DE PEDIDOS -->
+
+<section id="area-pedido" class="area-pedido" hidden>
+
+    <h2>Finalizar Pedido</h2>
+
+    <h3>Resumo da compra</h3>
+
+    <div id="resumo-pedido"></div>
+
+    <h3>Como deseja receber?</h3>
+
+    <form id="form-pedido">
+
+        <label class="opcao-retirada">
+            <input
+                type="radio"
+                name="retirada"
+                value="Balcão"
+                required
+            >
+            Retirar no balcão
+        </label>
+
+        <label class="opcao-retirada">
+            <input
+                type="radio"
+                name="retirada"
+                value="Viagem"
+            >
+            Retirar para viagem
+        </label>
+
+        <label class="opcao-retirada">
+            <input
+                type="radio"
+                name="retirada"
+                value="Local"
+            >
+            Consumir no local
+        </label>
+
+        <label for="observacoes">
+            Observações do pedido
+        </label>
+
+        <textarea
+            id="observacoes"
+            rows="3"
+            maxlength="300"
+            placeholder="Ex.: sem cebola"
+        ></textarea>
+
+        <button type="submit">
+            Confirmar Pedido
+        </button>
+
+        <button type="button" id="cancelar-pedido">
+            Voltar ao Carrinho
+        </button>
+
+    </form>
+
+</section>
+
+<!-- COMPROVANTE DO PEDIDO -->
+
+<section id="comprovante" class="comprovante" hidden>
+
+    <h2>Pedido registrado!</h2>
+
+    <p id="numero-pedido"></p>
+
+    <p id="detalhes-pedido"></p>
+
+    <p id="status-pedido">
+        Status: Aguardando pagamento
+    </p>
+
+    <button type="button" id="novo-pedido">
+        Fazer Novo Pedido
+    </button>
+
+</section>
+
+<!-- ETAPA 9 - PAGAMENTO SIMULADO -->
+
+<section id="area-pagamento" class="area-pagamento" hidden>
+
+    <h2>Pagamento do Pedido</h2>
+
+    <p id="pagamento-numero"></p>
+
+    <h3 id="pagamento-total"></h3>
+
+    <form id="form-pagamento">
+
+        <p>Escolha a forma de pagamento:</p>
+
+        <label class="opcao-pagamento">
+            <input
+                type="radio"
+                name="forma-pagamento"
+                value="Pix"
+                required
+            >
+            Pix simulado
+        </label>
+
+        <label class="opcao-pagamento">
+            <input
+                type="radio"
+                name="forma-pagamento"
+                value="Cartão"
+            >
+            Cartão simulado
+        </label>
+
+        <label for="resultado-simulacao">
+            Resultado da simulação:
+        </label>
+
+        <select id="resultado-simulacao">
+            <option value="aprovado">
+                Aprovar pagamento
+            </option>
+
+            <option value="recusado">
+                Recusar pagamento
+            </option>
+        </select>
+
+        <button type="submit" id="botao-pagar">
+            Simular Pagamento
+        </button>
+
+    </form>
+
+    <p id="mensagem-pagamento" role="status"></p>
+
+    <div id="detalhes-integracao" hidden>
+
+        <h3>Solicitação enviada</h3>
+        <pre id="requisicao-pagamento"></pre>
+
+        <h3>Resposta recebida</h3>
+        <pre id="resposta-pagamento"></pre>
+
+    </div>
+
+</section>
+
+<!-- ETAPA 10 - ACOMPANHAMENTO DE PEDIDOS -->
+
+<section id="area-acompanhamento" class="acompanhamento">
+
+    <h2>Meus Pedidos</h2>
+
+    <p>
+        Acompanhe o andamento dos seus pedidos.
+    </p>
+
+    <button type="button" id="atualizar-pedidos">
+        Atualizar Pedidos
+    </button>
+
+    <div id="lista-pedidos">
+        <p>Nenhum pedido registrado ainda.</p>
+    </div>
+
+</section>
+
+<!-- ETAPA 11 - PROGRAMA DE FIDELIDADE -->
+
+<section id="area-fidelidade" class="area-fidelidade">
+
+    <h2>Raízes Premia</h2>
+
+    <p>
+        Acumule pontos e troque por recompensas!
+    </p>
+
+    <div class="cartao-pontos">
+
+        <h3>Seu saldo de pontos</h3>
+
+        <p id="saldo-pontos">0</p>
+
+        <p>
+            Ganhe 1 ponto por cada R$ 1,00
+            em pedidos entregues.
+        </p>
+
+    </div>
+
+    <div class="cartao-recompensa">
+
+        <h3>Recompensa disponível</h3>
+
+        <p>R$ 5,00 de desconto</p>
+
+        <p>Custo: 50 pontos</p>
+
+        <button type="button" id="resgatar-recompensa">
+            Resgatar Recompensa
+        </button>
+
+    </div>
+
+    <p id="mensagem-fidelidade" role="status"></p>
+
+    <p id="desconto-disponivel"></p>
+
+    <p class="aviso-simulacao">
+        Programa de fidelidade demonstrativo.
+        Os pontos não possuem valor monetário
+        fora deste projeto acadêmico.
+    </p>
+
+</section>
+
+<!-- ETAPA 12 - PROMOÇÕES E CAMPANHAS -->
+
+<section id="area-promocoes" class="area-promocoes">
+
+    <h2>Promoções e Campanhas</h2>
+
+    <div class="banner-promocao">
+
+        <h3>Sabores do Nordeste</h3>
+
+        <p>
+            Aproveite nossas ofertas especiais
+            e economize nos seus pratos favoritos!
+        </p>
+
+        <p id="situacao-promocao"></p>
+
+    </div>
+
+    <div id="lista-promocoes"></div>
+
+    <p class="aviso-simulacao">
+        Campanha fictícia para demonstração acadêmica.
+        Preços e disponibilidade podem variar
+        conforme a unidade selecionada.
+    </p>
+
+</section>
+
+<!-- ETAPA 13 - LGPD E PRIVACIDADE -->
+
+<section id="area-privacidade" class="area-privacidade">
+
+    <h2>Central de Privacidade</h2>
+
+    <p>
+        Respeitamos a privacidade dos nossos clientes.
+        Esta aplicação é uma demonstração acadêmica.
+    </p>
+
+    <div class="cartao-privacidade">
+
+        <h3>Quais dados utilizamos?</h3>
+
+        <p>
+            Nome e e-mail fictícios para identificar
+            o cliente na demonstração.
+        </p>
+
+        <p>
+            Informações dos pedidos, unidade escolhida,
+            forma de retirada, observações e pontos
+            de fidelidade para simular as funcionalidades.
+        </p>
+
+        <h3>Como os dados são utilizados?</h3>
+
+        <p>
+            Os dados são usados para demonstrar
+            cadastro, identificação do cliente,
+            acompanhamento de pedidos e recompensas.
+        </p>
+
+        <h3>Onde os dados ficam?</h3>
+
+        <p>
+            Nesta versão, os dados ficam temporariamente
+            na memória da página aberta no navegador.
+            Não são enviados a um servidor pelo
+            código deste protótipo.
+        </p>
+
+        <h3>Pagamentos e senhas</h3>
+
+        <p>
+            Não realizamos pagamentos reais.
+            A senha não é armazenada pelo sistema
+            de demonstração.
+            O login é fictício e não oferece
+            autenticação segura.
+        </p>
+
+        <h3>Suas escolhas</h3>
+
+        <p>
+            Você pode escolher se deseja participar
+            da simulação de comunicações promocionais.
+            Essa escolha não é obrigatória para
+            utilizar o sistema.
+        </p>
+
+        <label class="opcao-marketing">
+
+            <input
+                type="checkbox"
+                id="aceite-marketing"
+            >
+
+            Aceito participar da simulação de
+            comunicações promocionais.
+
+        </label>
+
+        <button type="button" id="salvar-privacidade">
+            Salvar Preferência
+        </button>
+
+        <h3>Excluir dados da demonstração</h3>
+
+        <p>
+            Você pode apagar o cadastro fictício,
+            os pedidos, o carrinho e os pontos
+            desta sessão.
+        </p>
+
+        <button type="button" id="excluir-dados">
+            Apagar Meus Dados Simulados
+        </button>
+
+        <p id="mensagem-privacidade" role="status"></p>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
